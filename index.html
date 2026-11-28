@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="zh-Hant">
 <head>
@@ -5,31 +6,94 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#123d46" />
   <meta name="description" content="溪影尋蹤｜多人 AR 魚類生態推理遊戲" />
+
   <title>溪影尋蹤｜Trace of River Shadows</title>
+
+  <!-- PWA -->
   <link rel="manifest" href="manifest.json" />
+
+  <!-- 原本網站樣式 -->
   <link rel="stylesheet" href="styles.css" />
+
+  <!-- A-Frame -->
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+
+  <!-- MindAR Image Tracking -->
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
 </head>
+
 <body>
-  <div class="app-shell">
-    <header class="topbar">
-      <button class="icon-btn" id="backBtn" aria-label="返回" hidden>←</button>
-      <div class="brand"><span class="brand-mark">溪</span><div><strong>溪影尋蹤</strong><small>TRACE OF RIVER SHADOWS</small></div></div>
-      <button class="icon-btn" id="helpBtn" aria-label="遊戲說明">?</button>
-    </header>
-    <main id="app" aria-live="polite"></main>
-    <nav class="bottom-nav" id="bottomNav" hidden>
-      <button data-tab="game" class="active"><span>🏞️</span>遊戲</button>
-      <button data-tab="cards"><span>🃏</span>情報卡</button>
-      <button data-tab="players"><span>👧</span>玩家</button>
-      <button data-tab="me"><span>🐟</span>我的魚</button>
-    </nav>
-  </div>
-  <div class="toast" id="toast"></div>
-  <div class="modal-backdrop" id="modal" hidden><section class="modal-card" id="modalContent"></section></div>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
-  <script src="app.js"></script>
-  <script src="firebase-sync.js"></script>
+<div class="app-shell">
+
+  <!-- 頂部導覽 -->
+  <header class="topbar">
+    <button
+            class="icon-btn"
+            id="backBtn"
+            aria-label="返回"
+            hidden
+    >←</button>
+
+    <div class="brand">
+      <span class="brand-mark">溪</span>
+      <div>
+        <strong>溪影尋蹤</strong>
+        <small>TRACE OF RIVER SHADOWS</small>
+      </div>
+    </div>
+
+    <button
+            class="icon-btn"
+            id="helpBtn"
+            aria-label="遊戲說明"
+    >?</button>
+  </header>
+
+  <!-- 主要遊戲畫面 -->
+  <main id="app" aria-live="polite"></main>
+
+  <!-- 底部導覽 -->
+  <nav class="bottom-nav" id="bottomNav" hidden>
+    <button data-tab="game" class="active">
+      <span>🏞️</span>遊戲
+    </button>
+
+    <button data-tab="cards">
+      <span>🃏</span>情報卡
+    </button>
+
+    <button data-tab="players">
+      <span>👧</span>玩家
+    </button>
+
+    <button data-tab="me">
+      <span>🐟</span>我的魚
+    </button>
+  </nav>
+
+</div>
+
+<!-- 提示訊息 -->
+<div class="toast" id="toast"></div>
+
+<!-- 彈出視窗 -->
+<div class="modal-backdrop" id="modal" hidden>
+  <section class="modal-card" id="modalContent"></section>
+</div>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
+<!-- MindAR 掃描器 -->
+<script src="mindar-scanner.js"></script>
+
+<!-- 原本遊戲程式 -->
+<script src="app.js"></script>
+
+<!-- Firebase 同步 -->
+<script src="firebase-sync.js"></script>
+
 </body>
 </html>

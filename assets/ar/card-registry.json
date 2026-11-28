@@ -14,7 +14,11 @@
       "image": "assets/cards/APP-MTG-001.jpg",
       "targetIndex": 0,
       "mindarTargetIncluded": false,
-      "mappingNote": ""
+      "mappingNote": "適用魚種：明潭吻鰕虎",
+      "compatibleFish": [
+        "明潭吻鰕虎"
+      ],
+      "mappingStatus": "confirmed"
     },
     {
       "cardId": "APP-MTG-002",
@@ -27,7 +31,11 @@
       "image": "assets/cards/APP-MTG-002.jpg",
       "targetIndex": 1,
       "mindarTargetIncluded": false,
-      "mappingNote": ""
+      "mappingNote": "適用魚種：明潭吻鰕虎",
+      "compatibleFish": [
+        "明潭吻鰕虎"
+      ],
+      "mappingStatus": "confirmed"
     },
     {
       "cardId": "APP-MTG-003",
@@ -40,7 +48,11 @@
       "image": "assets/cards/APP-MTG-003.jpg",
       "targetIndex": 2,
       "mindarTargetIncluded": false,
-      "mappingNote": ""
+      "mappingNote": "適用魚種：明潭吻鰕虎",
+      "compatibleFish": [
+        "明潭吻鰕虎"
+      ],
+      "mappingStatus": "confirmed"
     },
     {
       "cardId": "APP-MTG-004",
@@ -53,7 +65,11 @@
       "image": "assets/cards/APP-MTG-004.jpg",
       "targetIndex": 3,
       "mindarTargetIncluded": false,
-      "mappingNote": ""
+      "mappingNote": "適用魚種：明潭吻鰕虎",
+      "compatibleFish": [
+        "明潭吻鰕虎"
+      ],
+      "mappingStatus": "confirmed"
     },
     {
       "cardId": "HAB-005",
@@ -66,7 +82,12 @@
       "image": "assets/cards/HAB-005.jpg",
       "targetIndex": 4,
       "mindarTargetIncluded": false,
-      "mappingNote": "魚種資料夾可確認魚種；共用食物／棲地圖卡未提供適用魚種，需依正式企劃確認"
+      "mappingNote": "適用魚種：明潭吻鰕虎、苦花",
+      "compatibleFish": [
+        "明潭吻鰕虎",
+        "苦花"
+      ],
+      "mappingStatus": "confirmed"
     },
     {
       "cardId": "HAB-006",
@@ -79,7 +100,12 @@
       "image": "assets/cards/HAB-006.jpg",
       "targetIndex": 5,
       "mindarTargetIncluded": false,
-      "mappingNote": "魚種資料夾可確認魚種；共用食物／棲地圖卡未提供適用魚種，需依正式企劃確認"
+      "mappingNote": "適用魚種：明潭吻鰕虎、苦花",
+      "compatibleFish": [
+        "明潭吻鰕虎",
+        "苦花"
+      ],
+      "mappingStatus": "confirmed"
     },
     {
       "cardId": "HAB-007",
@@ -92,20 +118,30 @@
       "image": "assets/cards/HAB-007.jpg",
       "targetIndex": 6,
       "mindarTargetIncluded": false,
-      "mappingNote": "魚種資料夾可確認魚種；共用食物／棲地圖卡未提供適用魚種，需依正式企劃確認"
+      "mappingNote": "適用魚種：明潭吻鰕虎、苦花",
+      "compatibleFish": [
+        "明潭吻鰕虎",
+        "苦花"
+      ],
+      "mappingStatus": "confirmed"
     },
     {
       "cardId": "HAB-008",
       "category": "HAB",
       "categoryName": "棲地情報",
       "fishSpecies": null,
-      "title": "溪流賴區",
+      "title": "溪流淺區",
       "sourceFolder": "棲息地",
       "sourceFile": "溪流賴區.png",
       "image": "assets/cards/HAB-008.jpg",
       "targetIndex": 7,
       "mindarTargetIncluded": false,
-      "mappingNote": "魚種資料夾可確認魚種；共用食物／棲地圖卡未提供適用魚種，需依正式企劃確認"
+      "mappingNote": "適用魚種：溪哥",
+      "compatibleFish": [
+        "溪哥"
+      ],
+      "mappingStatus": "confirmed",
+      "displayTitle": "溪流淺區"
     },
     {
       "cardId": "HAB-009",
@@ -118,7 +154,11 @@
       "image": "assets/cards/HAB-009.jpg",
       "targetIndex": 8,
       "mindarTargetIncluded": false,
-      "mappingNote": "魚種資料夾可確認魚種；共用食物／棲地圖卡未提供適用魚種，需依正式企劃確認"
+      "mappingNote": "適用魚種：溪哥",
+      "compatibleFish": [
+        "溪哥"
+      ],
+      "mappingStatus": "confirmed"
     },
     {
       "cardId": "HAB-010",
@@ -131,7 +171,11 @@
       "image": "assets/cards/HAB-010.jpg",
       "targetIndex": 9,
       "mindarTargetIncluded": false,
-      "mappingNote": "魚種資料夾可確認魚種；共用食物／棲地圖卡未提供適用魚種，需依正式企劃確認"
+      "mappingNote": "適用魚種：溪哥",
+      "compatibleFish": [
+        "溪哥"
+      ],
+      "mappingStatus": "confirmed"
     },
     {
       "cardId": "HAB-011",
@@ -144,7 +188,11 @@
       "image": "assets/cards/HAB-011.jpg",
       "targetIndex": 10,
       "mindarTargetIncluded": false,
-      "mappingNote": "魚種資料夾可確認魚種；共用食物／棲地圖卡未提供適用魚種，需依正式企劃確認"
+      "mappingNote": "適用魚種：溪哥",
+      "compatibleFish": [
+        "溪哥"
+      ],
+      "mappingStatus": "confirmed"
     },
     {
       "cardId": "APP-XG-012",
@@ -157,7 +205,11 @@
       "image": "assets/cards/APP-XG-012.jpg",
       "targetIndex": 11,
       "mindarTargetIncluded": false,
-      "mappingNote": ""
+      "mappingNote": "適用魚種：溪哥",
+      "compatibleFish": [
+        "溪哥"
+      ],
+      "mappingStatus": "confirmed"
     },
     {
       "cardId": "APP-XG-013",
@@ -170,7 +222,11 @@
       "image": "assets/cards/APP-XG-013.jpg",
       "targetIndex": 12,
       "mindarTargetIncluded": false,
-      "mappingNote": ""
+      "mappingNote": "適用魚種：溪哥",
+      "compatibleFish": [
+        "溪哥"
+      ],
+      "mappingStatus": "confirmed"
     },
     {
       "cardId": "APP-XG-014",
@@ -183,7 +239,11 @@
       "image": "assets/cards/APP-XG-014.jpg",
       "targetIndex": 13,
       "mindarTargetIncluded": false,
-      "mappingNote": ""
+      "mappingNote": "適用魚種：溪哥",
+      "compatibleFish": [
+        "溪哥"
+      ],
+      "mappingStatus": "confirmed"
     },
     {
       "cardId": "APP-XG-015",
@@ -196,7 +256,11 @@
       "image": "assets/cards/APP-XG-015.jpg",
       "targetIndex": 14,
       "mindarTargetIncluded": false,
-      "mappingNote": ""
+      "mappingNote": "適用魚種：溪哥",
+      "compatibleFish": [
+        "溪哥"
+      ],
+      "mappingStatus": "confirmed"
     },
     {
       "cardId": "APP-KH-016",
@@ -209,7 +273,11 @@
       "image": "assets/cards/APP-KH-016.jpg",
       "targetIndex": 15,
       "mindarTargetIncluded": false,
-      "mappingNote": ""
+      "mappingNote": "適用魚種：苦花",
+      "compatibleFish": [
+        "苦花"
+      ],
+      "mappingStatus": "confirmed"
     },
     {
       "cardId": "APP-KH-017",
@@ -222,7 +290,11 @@
       "image": "assets/cards/APP-KH-017.jpg",
       "targetIndex": 16,
       "mindarTargetIncluded": false,
-      "mappingNote": ""
+      "mappingNote": "適用魚種：苦花",
+      "compatibleFish": [
+        "苦花"
+      ],
+      "mappingStatus": "confirmed"
     },
     {
       "cardId": "APP-KH-018",
@@ -235,7 +307,11 @@
       "image": "assets/cards/APP-KH-018.jpg",
       "targetIndex": 17,
       "mindarTargetIncluded": false,
-      "mappingNote": ""
+      "mappingNote": "適用魚種：苦花",
+      "compatibleFish": [
+        "苦花"
+      ],
+      "mappingStatus": "confirmed"
     },
     {
       "cardId": "APP-KH-019",
@@ -248,7 +324,11 @@
       "image": "assets/cards/APP-KH-019.jpg",
       "targetIndex": 18,
       "mindarTargetIncluded": false,
-      "mappingNote": ""
+      "mappingNote": "適用魚種：苦花",
+      "compatibleFish": [
+        "苦花"
+      ],
+      "mappingStatus": "confirmed"
     },
     {
       "cardId": "FOOD-020",
@@ -261,7 +341,12 @@
       "image": "assets/cards/FOOD-020.jpg",
       "targetIndex": 19,
       "mindarTargetIncluded": false,
-      "mappingNote": "魚種資料夾可確認魚種；共用食物／棲地圖卡未提供適用魚種，需依正式企劃確認"
+      "mappingNote": "適用魚種：明潭吻鰕虎、溪哥",
+      "compatibleFish": [
+        "明潭吻鰕虎",
+        "溪哥"
+      ],
+      "mappingStatus": "confirmed"
     },
     {
       "cardId": "FOOD-021",
@@ -274,7 +359,11 @@
       "image": "assets/cards/FOOD-021.jpg",
       "targetIndex": 20,
       "mindarTargetIncluded": false,
-      "mappingNote": "魚種資料夾可確認魚種；共用食物／棲地圖卡未提供適用魚種，需依正式企劃確認"
+      "mappingNote": "適用魚種：明潭吻鰕虎",
+      "compatibleFish": [
+        "明潭吻鰕虎"
+      ],
+      "mappingStatus": "confirmed"
     },
     {
       "cardId": "FOOD-022",
@@ -287,7 +376,12 @@
       "image": "assets/cards/FOOD-022.jpg",
       "targetIndex": 21,
       "mindarTargetIncluded": false,
-      "mappingNote": "魚種資料夾可確認魚種；共用食物／棲地圖卡未提供適用魚種，需依正式企劃確認"
+      "mappingNote": "適用魚種：苦花、溪哥",
+      "compatibleFish": [
+        "苦花",
+        "溪哥"
+      ],
+      "mappingStatus": "confirmed"
     },
     {
       "cardId": "FOOD-023",
@@ -300,7 +394,13 @@
       "image": "assets/cards/FOOD-023.jpg",
       "targetIndex": 22,
       "mindarTargetIncluded": false,
-      "mappingNote": "魚種資料夾可確認魚種；共用食物／棲地圖卡未提供適用魚種，需依正式企劃確認"
+      "mappingNote": "適用魚種：明潭吻鰕虎、苦花、溪哥",
+      "compatibleFish": [
+        "明潭吻鰕虎",
+        "苦花",
+        "溪哥"
+      ],
+      "mappingStatus": "confirmed"
     },
     {
       "cardId": "FOOD-024",
@@ -313,7 +413,11 @@
       "image": "assets/cards/FOOD-024.jpg",
       "targetIndex": 23,
       "mindarTargetIncluded": false,
-      "mappingNote": "魚種資料夾可確認魚種；共用食物／棲地圖卡未提供適用魚種，需依正式企劃確認"
+      "mappingNote": "適用魚種：苦花",
+      "compatibleFish": [
+        "苦花"
+      ],
+      "mappingStatus": "confirmed"
     },
     {
       "cardId": "FOOD-025",
@@ -326,7 +430,12 @@
       "image": "assets/cards/FOOD-025.jpg",
       "targetIndex": 24,
       "mindarTargetIncluded": false,
-      "mappingNote": "魚種資料夾可確認魚種；共用食物／棲地圖卡未提供適用魚種，需依正式企劃確認"
+      "mappingNote": "適用魚種：苦花、溪哥",
+      "compatibleFish": [
+        "苦花",
+        "溪哥"
+      ],
+      "mappingStatus": "confirmed"
     },
     {
       "cardId": "FOOD-026",
@@ -339,7 +448,13 @@
       "image": "assets/cards/FOOD-026.jpg",
       "targetIndex": 25,
       "mindarTargetIncluded": false,
-      "mappingNote": "魚種資料夾可確認魚種；共用食物／棲地圖卡未提供適用魚種，需依正式企劃確認"
+      "mappingNote": "適用魚種：明潭吻鰕虎、溪哥",
+      "compatibleFish": [
+        "明潭吻鰕虎",
+        "溪哥"
+      ],
+      "mappingStatus": "confirmed"
     }
-  ]
+  ],
+  "matchingRulesSource": "使用者於 2026-11-28 提供之魚種／食物／棲息地對照表"
 }

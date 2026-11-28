@@ -132,3 +132,142 @@ body{background:linear-gradient(180deg,#d9f2f1 0%,#eff9f5 100%);color:var(--ink)
  .app-shell{border-radius:30px;min-height:calc(100dvh - 36px)}
  .topbar{border-radius:30px 30px 0 0}
 }
+
+
+/* MindAR live scanner */
+.scanner-card{background:#fff;border:2px solid #d3ebe3;border-radius:22px;padding:15px;margin:16px 0 22px;box-shadow:0 6px 18px rgba(20,90,95,.06)}
+.scanner-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.scanner-top b{display:block;color:#174f61;font-size:17px}
+.scanner-top small{display:block;color:#718e92;font-size:12px;margin-top:3px}
+.scanner-live{display:flex;align-items:center;gap:6px;color:#16877e;font-size:11px;font-weight:900;letter-spacing:.8px}
+.scanner-live i{width:8px;height:8px;border-radius:50%;background:#22b99c;box-shadow:0 0 0 4px #dff7ef}
+.camera-stage{height:clamp(260px,58vw,410px);position:relative;overflow:hidden;border-radius:18px;background:#102f38;isolation:isolate}
+.mindar-host{position:absolute;inset:0;z-index:1}
+.mindar-host a-scene{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
+.mindar-host video{width:100%!important;height:100%!important;object-fit:cover!important}
+.mindar-host canvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
+.camera-placeholder{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:20px;text-align:center;color:#e8f7f1;background:linear-gradient(145deg,#164e5b,#12333c)}
+.camera-placeholder-icon{font-size:48px}
+.camera-placeholder b{font-size:18px}
+.camera-placeholder small{max-width:240px;color:#b9d6d0;font-size:12px;line-height:1.7}
+.scan-guide{position:absolute;z-index:3;inset:12% 10%;pointer-events:none;border:1px solid rgba(255,255,255,.18);border-radius:18px}
+.scan-guide span{position:absolute;width:28px;height:28px;border-color:#8be3c7;border-style:solid}
+.scan-guide span:nth-child(1){top:-2px;left:-2px;border-width:4px 0 0 4px;border-radius:9px 0 0}
+.scan-guide span:nth-child(2){top:-2px;right:-2px;border-width:4px 4px 0 0;border-radius:0 9px 0 0}
+.scan-guide span:nth-child(3){bottom:-2px;left:-2px;border-width:0 0 4px 4px;border-radius:0 0 0 9px}
+.scan-guide span:nth-child(4){bottom:-2px;right:-2px;border-width:0 4px 4px 0;border-radius:0 0 9px}
+.scanner-status{display:flex;align-items:center;gap:8px;margin:13px 2px;color:#426b70;font-size:13px;font-weight:800}
+.status-dot{width:9px;height:9px;border-radius:50%;background:#d5a64a;flex:none}
+.scanner-actions{display:grid;grid-template-columns:1fr;gap:9px}
+.scanner-actions .btn{width:100%}
+.detection-result{margin-top:13px;padding:13px 14px;border-radius:15px;background:#eff9f5;border:1px solid #d6eee5}
+.detection-result small{display:block;color:#64848a;font-size:11px;font-weight:800}
+.detection-result b{display:block;color:#17616d;font-size:15px;margin-top:5px;overflow-wrap:anywhere}
+.detection-result p{color:#71888b;font-size:12px;line-height:1.6;margin:5px 0 0}
+@media(max-width:380px){.scanner-card{padding:11px}.camera-stage{height:260px}}
+
+/* 直式 AR 掃描畫面與辨識資訊浮層 */
+.camera-stage{
+  width:min(100%,360px);
+  height:auto;
+  aspect-ratio:9 / 16;
+  max-height: min(72vh, 590px);
+  margin:0 auto;
+  background:#102f38;
+}
+.mindar-host{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.mindar-host a-scene{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
+.mindar-host video{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important}
+.mindar-host canvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
+.scan-guide{
+  inset:7% 9%;
+  width:82%;
+  height:86%;
+  border-radius:14px;
+  border:1px dashed rgba(255,255,255,.42);
+}
+.scan-guide em{
+  position:absolute;left:0;right:0;bottom:-34px;
+  color:#e8fff8;font-style:normal;font-size:11px;font-weight:800;
+  text-align:center;text-shadow:0 1px 5px #12333c;
+}
+.mindar-info-panel{
+  position:absolute;z-index:4;left:10px;right:10px;bottom:12px;
+  padding:12px 14px;border:1px solid rgba(142,219,255,.65);
+  border-radius:16px;background:rgba(7,34,54,.88);color:#effaff;
+  box-shadow:0 8px 26px rgba(0,0,0,.3);backdrop-filter:blur(9px);
+  opacity:0;transform:translateY(10px);pointer-events:none;
+  transition:opacity .22s ease,transform .22s ease;
+}
+.mindar-info-panel.is-visible{opacity:1;transform:translateY(0)}
+.mindar-info-kicker{display:block;color:#8edbff;font-size:9px;font-weight:900;letter-spacing:1.4px}
+.mindar-info-species{display:block;margin-top:4px;font-size:17px;line-height:1.35;color:#fff}
+.mindar-info-title{display:inline-block;margin-top:4px;font-size:13px;color:#bcecff}
+.mindar-info-category{display:inline-block;margin:5px 0 0 7px;padding:3px 7px;border-radius:20px;background:rgba(54,159,219,.24);font-size:10px;color:#c8efff}
+.mindar-info-description{margin:6px 0;color:#d6eaf3;font-size:10px;line-height:1.5}
+.mindar-info-panel small{font-size:9px;color:#9bbbc9}
+@media(max-width:380px){
+ .scanner-card{padding:11px}
+ .camera-stage{width:min(100%,330px);max-height:68vh}
+ .mindar-info-panel{left:8px;right:8px;bottom:9px;padding:10px 12px}
+}
+
+/* V3.3 遊戲主畫面：雙魚目標、掃描進度與即時驗證回饋 */
+.my-fish-section{margin-top:20px}
+.target-fish-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:12px 0 18px}
+.target-fish-card{position:relative;min-width:0;min-height:190px;border-radius:20px;padding:13px;background:#fff;border:2px solid #d8ebe3;box-shadow:0 5px 16px rgba(20,80,80,.06);display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden}
+.target-fish-card.main-fish{background:linear-gradient(155deg,#f2fbf6,#fff);border-color:#a8d6c4}
+.target-fish-card.hidden-fish{background:linear-gradient(155deg,#f5f7fc,#fff);border-color:#c8d4e7}
+.target-label{align-self:stretch;text-align:left;font-size:10px;font-weight:900;letter-spacing:.7px;color:#4c8075;margin-bottom:7px}
+.target-fish-card img{width:100%;height:88px;object-fit:contain;border-radius:12px;background:#edf7f1;margin-bottom:7px}
+.target-fish-card strong{font-size:15px;color:#194f59;line-height:1.35}
+.target-fish-card>small{font-size:10px;line-height:1.55;color:#6f8988;margin-top:4px}
+.hidden-fish-mark{width:78px;height:88px;border-radius:16px;background:linear-gradient(145deg,#dfe9f5,#f4f7fb);display:grid;place-items:center;color:#50758a;font-size:53px;font-weight:900;margin-bottom:7px;border:1px dashed #9bb5c7}
+.target-fish-card .hint-text{font-size:10px;color:#526f83;margin:6px 0;line-height:1.65}
+.hint-chip{margin-top:auto;border-radius:20px;padding:4px 9px;background:#e6eff8;color:#4c718a;font-size:9px;font-weight:900}
+.scan-progress-panel{margin:14px 0;padding:16px;border-radius:20px;background:#fff;border:2px solid #d7ebe3;box-shadow:0 5px 16px rgba(20,80,80,.05)}
+.progress-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.progress-title b{font-size:15px;color:#20545c}
+.progress-title small{display:block;font-size:10px;color:#7b9691;margin-top:3px}
+.progress-title strong{font-size:22px;color:#167d7d;white-space:nowrap}
+.scan-stats{display:flex;justify-content:space-between;gap:10px;margin:9px 0;color:#698580;font-size:11px}
+.scan-stats b{color:#225c60;font-size:13px}
+.type-progress{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:11px 0}
+.type-progress span{padding:8px 5px;border-radius:11px;background:#f0f7f3;text-align:center;font-size:10px;color:#648079}
+.type-progress b{display:block;color:#245d60;font-size:14px;margin-top:3px}
+.scan-cta{width:100%;margin-top:7px}
+.route-summary{padding:14px 15px;margin:9px 0;border:1px solid #d8e9e2;border-radius:16px;background:#fff}
+.route-summary b{font-size:13px;color:#245b60}
+.route-summary p{font-size:11px;line-height:1.7;color:#6d8581;margin:6px 0}
+.route-summary small{font-size:10px;color:#33877e;font-weight:800}
+.match-pill{display:inline-block;margin-top:9px;padding:5px 8px;border-radius:20px;font-size:10px;font-weight:900;background:#edf2f0;color:#637b75}
+.match-pill.match{background:#e0f5e9;color:#19794e}
+.match-pill.mismatch{background:#fff0ed;color:#bd584a}
+.match-pill.pending{background:#fff5dc;color:#92712f}
+.scan-match-feedback{margin-top:12px;padding:14px;border-radius:15px;border:2px solid #d9e8df;background:#f5faf6}
+.scan-match-feedback b{display:block;font-size:17px}
+.scan-match-feedback p{font-size:12px;line-height:1.7;margin:5px 0;color:#58736d}
+.scan-match-feedback small{font-size:10px;color:#718b85}
+.scan-match-feedback.match{background:#e8f8ee;border-color:#83cba0;color:#176d45}
+.scan-match-feedback.mismatch{background:#fff0ed;border-color:#e6a69a;color:#a7463b}
+.scan-match-feedback.pending{background:#fff8e5;border-color:#e7d39b;color:#866526}
+.camera-stage{width:min(100%,340px);aspect-ratio:9/16;height:auto;max-height:65vh;margin:0 auto}
+@media(max-width:380px){.target-fish-card{padding:10px;min-height:180px}.target-fish-card img{height:76px}.hidden-fish-mark{height:76px;width:68px}.progress-title b{font-size:13px}}
+
+/* Hidden-fish staged clues */
+.hint-stage-list{display:grid;gap:7px;margin:10px 0;text-align:left;width:100%}
+.hint-stage{display:flex;gap:9px;align-items:flex-start;padding:9px 10px;border-radius:12px;background:rgba(255,255,255,.72);font-size:12px;line-height:1.55}
+.hint-stage b{flex:0 0 auto;color:var(--teal);white-space:nowrap}
+.hint-stage span{color:var(--ink,#24484a)}
+.hint-unlock-note{display:block;font-size:10px;line-height:1.5;color:var(--muted);margin:4px 0 8px}
+
+/* 主要魚只顯示魚種名稱，不顯示卡片圖片 */
+.target-fish-card.main-fish{justify-content:center}
+.target-fish-card.main-fish .target-label{align-self:flex-start}
+.target-fish-card.main-fish strong{margin-top:22px;font-size:19px}
+
+/* 20-second fish field guide */
+.field-guide-frame{margin:16px 0 14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 5px 18px #173d4608}
+.field-guide-image{display:block;width:100%;height:auto;max-height:55vh;object-fit:contain;border-radius:10px}
+.field-guide-frame figcaption{text-align:center;font-size:10px;color:var(--muted);padding:7px 0 2px}
+@media(max-width:380px){.field-guide-image{max-height:48vh}}

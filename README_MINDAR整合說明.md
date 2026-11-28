@@ -22,7 +22,7 @@
 注意：食物與棲地圖片目前沒有在來源資料夾中標明適用魚種，因此 `fishSpecies` 保留 null，不自行猜測。請依正式企劃／卡牌內容確認後再補上。
 
 ## 必做：產生 MindAR targets.mind
-目前 ZIP 不包含 `targets.mind`，因為這個檔案必須由 MindAR Image Target Compiler 將正式卡片圖像編譯產生；不能用空檔案代替。
+本次上傳的 ZIP 已包含 `assets/ar/targets.mind`（約 20 MB）。若部署後相機顯示找不到檔案，請確認 GitHub Pages 的 `assets/ar/targets.mind` 路徑存在。
 
 1. 使用 Chrome 開啟 MindAR Image Target Compiler（可搜尋「MindAR Image Target Compiler」）。
 2. 依 `assets/ar/mindar-target-order.csv` 的 `targetIndex` 順序，逐張加入 `assets/cards/` 對應 JPG。
@@ -35,7 +35,7 @@
 
 ## 目前整合狀態與限制
 - 已把 A-Frame 1.5.0、MindAR 1.2.5 載入原 APP。
-- 原本 APP 介面保留；情報卡頁面已改為 MindAR 掃描入口。
+- 原本 APP 介面保留；情報卡頁面已接上 MindAR 相機掃描入口，顯示辨識狀態、辨識卡名與 cardId。
 - 辨識控制器會依 targetIndex 對應 `card-registry.json`，辨識到時顯示唯一 cardId。
 - 尚未把 26 張圖鑑素材映射到正式實體 40 張遊戲卡牌。原遊戲發牌程式仍有 I01～I30 的示範卡片 ID，因此**辨識成功目前不會自動更新 0/5～5/5、也不會標記勝利驗證**。這是刻意保留，避免卡片 ID 不一致造成錯誤計分。
 - Firebase 目前原有房間／等待室流程保留；掃描事件尚未寫入 Firebase。
@@ -43,3 +43,11 @@
 
 ## WebStorm 開啟
 解壓縮後，使用 WebStorm 開啟 `xiying_kids_redesign` 資料夾。部署時請確保 `assets/`、`mindar-scanner.js`、`index.html` 等檔案一起上傳。相機功能需 HTTPS 或 localhost，並允許瀏覽器使用相機。
+
+
+## 本次修正（2026-11-28）
+- 修正 `index.html` 載入的 MindAR A-Frame 套件網址，改用 `mindar-image-aframe.prod.js`。
+- 將 `app.js` 的「情報卡」分頁改為相機掃描介面，不再顯示舊的「模擬 AR 驗證」按鈕。
+- 新增相機預覽區、掃描框、啟動／停止按鈕與辨識結果欄位。
+- 切換離開「情報卡」分頁時會停止相機，避免背景持續占用鏡頭。
+- 保留目前遊戲示範卡池與 Firebase 流程；辨識結果不會冒充遊戲卡驗證或持卡進度。

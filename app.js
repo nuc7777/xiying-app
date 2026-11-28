@@ -28,14 +28,15 @@ function reading(){app.innerHTML=`<div class="eyebrow">FIELD GUIDE · 20 SECONDS
 function skipReading(){clearInterval(state.timer);state.timer=null;state.reading=0;startGameAfterReading()}
 function takeCardFromDeck(owner){if(!state.deck.length)return null;const index=Math.floor(Math.random()*state.deck.length);const card=state.deck.splice(index,1)[0];card.owner=owner;card.verified=false;return card}
 function dealInitialCards(){if(state.initialCardsDealt)return;state.players.forEach((player,index)=>{const available=[...new Set(state.deck.map(card=>card.type))];if(available.length<2)return;const shuffled=available.sort(()=>Math.random()-.5);const chosenTypes=shuffled.slice(0,2);chosenTypes.forEach(type=>{const candidates=state.deck.map((card,i)=>({card,i})).filter(x=>x.card.type===type);if(!candidates.length)return;const picked=candidates[Math.floor(Math.random()*candidates.length)];const [card]=state.deck.splice(picked.i,1);card.owner=index;card.verified=false;player.cards.push(card)});});state.initialCardsDealt=true;state.players.forEach(player=>{if(player.cards.length)state.history.push(`${player.name} 開局取得 ${player.cards.length} 張不同類型的初始情報卡`)});}
-function startGameAfterReading(){dealInitialCards();state.me=0;state.tab='game';nav.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x.dataset.tab==='game'));setScreen('game');toast('每位玩家已取得 2 張不同類型的初始情報卡')}
+function assignPlayerFishTargets(player){if(!player)return; if(!getPlayerMainFish(player)){const chosen=FISH[Math.floor(Math.random()*FISH.length)];player.main=chosen.id;} if(!player.hidden){const choices=FISH.filter(f=>f.id!==player.main);player.hidden=choices[Math.floor(Math.random()*choices.length)].id;} return player;}
+function startGameAfterReading(){state.me=Math.max(0,Math.min(Number(state.me)||0,state.players.length-1));state.players.forEach(assignPlayerFishTargets);dealInitialCards();state.tab='game';nav.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x.dataset.tab==='game'));setScreen('game');toast('主要魚目標已設定，每位玩家已取得 2 張不同類型的初始情報卡')}
 function current(){return state.players[state.turn%state.players.length]}
 function game(){
   if(state.tab==='cards')return cardsPage();
   if(state.tab==='players')return playersPage();
   if(state.tab==='me')return mePage();
   const p=current(),me=state.players[state.me],myTurn=state.turn%state.players.length===state.me;
-  const main=FISH_BY_ID[me.main]||FISH[0];
+  const main=getPlayerMainFish(me);
   const scanned=(me.scannedCards||[]).length;
   const validated=(me.validatedCards||[]).length;
   const categoryCount={FOOD:0,APP:0,HAB:0};
@@ -48,7 +49,7 @@ function game(){
     <div class="target-fish-grid">
       <article class="target-fish-card main-fish">
         <div class="target-label">主要魚 MAIN FISH</div>
-        <strong>${main.name}</strong>
+        <strong>${main?main.name:'主要魚資料尚未設定'}</strong>
       </article>
       <article class="target-fish-card hidden-fish">
         <div class="target-label">隱藏魚 HIDDEN FISH</div>
@@ -90,7 +91,7 @@ function cardsPage(){
  <div class="muted-note">同一張實體卡重複掃描不會重複計算。辨識成功不等於情報符合；只有對照資料明確的卡片才會判定通過。</div>`;
 }
 function playersPage(){app.innerHTML=`<div class="eyebrow">PLAYERS</div><h1 class="page-title">玩家資訊</h1><p class="sub">觀察場上公開卡牌與玩家行動，推理其他玩家的魚種資訊。</p><div class="panel player-list">${state.players.map((p,i)=>`<div class="player-row"><div class="avatar">${p.name.slice(0,1)}</div><div><strong>${esc(p.name)}</strong><small>情報卡 ${p.cards.length} 張 · 交換 ${p.swaps}/2 次 · 路線 B 猜測 ${p.routeB.length}/3 次</small></div>${i===state.turn%state.players.length?'<span class="tag gold">行動中</span>':''}</div>`).join('')}</div><div class="section-head"><h2>最近行動</h2><small>公開紀錄</small></div><div class="panel">${state.history.length?state.history.slice(-8).reverse().map(x=>`<p style="font-size:11px;margin:7px 0">• ${esc(x)}</p>`).join(''):'<div class="empty">尚無行動紀錄</div>'}</div>`}
-function mePage(){let p=state.players[state.me],m=FISH_BY_ID[p.main]||FISH[0];app.innerHTML=`<div class="eyebrow">MY FIELD NOTES</div><h1 class="page-title">我的魚類任務</h1><p class="sub">主要魚是你的情報蒐集目標；隱藏魚需要依提示自行推理。</p><div class="target-fish-grid"><article class="target-fish-card main-fish main-fish-text-only"><div class="target-label">主要魚</div><strong>${m.name}</strong></article><article class="target-fish-card hidden-fish"><div class="target-label">隱藏魚</div><div class="hidden-fish-mark">?</div><strong>尚未揭曉</strong>${hiddenHintMarkup(p)}</article></div><div class="panel"><div class="info-grid"><div class="info-tile"><small>掃描登記</small><b>${(p.scannedCards||[]).length}/5</b></div><div class="info-tile"><small>符合主要魚</small><b>${(p.validatedCards||[]).length}/5</b></div><div class="info-tile"><small>路線 A 猜測</small><b>${p.guessesA||0}/2 次</b></div><div class="info-tile"><small>路線 B 猜測</small><b>${p.routeB?.length||0}/3 次</b></div></div></div><button class="btn btn-outline" style="width:100%" onclick="switchPlayer((state.me+1)%state.players.length)">切換本機測試玩家</button><div class="muted-note">正式多人版本需將主要魚、隱藏魚與提示存放在玩家私人資料中，不能公開給其他玩家讀取。</div>`}
+function mePage(){let p=getActivePlayer()||{},m=getPlayerMainFish(p);app.innerHTML=`<div class="eyebrow">MY FIELD NOTES</div><h1 class="page-title">我的魚類任務</h1><p class="sub">主要魚是你的情報蒐集目標；隱藏魚需要依提示自行推理。</p><div class="target-fish-grid"><article class="target-fish-card main-fish main-fish-text-only"><div class="target-label">主要魚</div><strong>${m?m.name:'主要魚資料尚未設定'}</strong></article><article class="target-fish-card hidden-fish"><div class="target-label">隱藏魚</div><div class="hidden-fish-mark">?</div><strong>尚未揭曉</strong>${hiddenHintMarkup(p)}</article></div><div class="panel"><div class="info-grid"><div class="info-tile"><small>掃描登記</small><b>${(p.scannedCards||[]).length}/5</b></div><div class="info-tile"><small>符合主要魚</small><b>${(p.validatedCards||[]).length}/5</b></div><div class="info-tile"><small>路線 A 猜測</small><b>${p.guessesA||0}/2 次</b></div><div class="info-tile"><small>路線 B 猜測</small><b>${p.routeB?.length||0}/3 次</b></div></div></div><button class="btn btn-outline" style="width:100%" onclick="switchPlayer((state.me+1)%state.players.length)">切換本機測試玩家</button><div class="muted-note">正式多人版本需將主要魚、隱藏魚與提示存放在玩家私人資料中，不能公開給其他玩家讀取。</div>`}
 function publicCards(){let all=state.players.flatMap((p,i)=>(p.scannedCards||[]).map(c=>({...c,owner:p.name})));if(!all.length)return '<div class="panel empty">尚無已掃描的公開情報卡。</div>';return `<div class="card-grid">${all.map(c=>`<div class="clue-card"><span class="kind">${esc(c.categoryName)} · ${esc(c.cardId)}</span><h3>${esc(c.title)}</h3><p>${esc(c.resultText||'已辨識')}</p><small style="color:var(--teal)">持有者：${esc(c.owner)}</small><span class="match-pill ${c.matchStatus}">${c.matchStatus==='match'?'符合':c.matchStatus==='mismatch'?'不符合':'待確認'}</span></div>`).join('')}</div>`}
 function requireTurn(){if(state.turn%state.players.length!==state.me){toast('請先切換至現在輪到');return false}return true}
 function finishAction(msg){state.history.push(msg);state.turn++;checkWinners();if(!state.winner)render()}
@@ -120,7 +121,7 @@ function scan(){
  <div class="scanner-actions"><button class="btn btn-dark" id="startMindARBtn" onclick="startMindARScanner()">啟動相機掃描</button><button class="btn btn-outline" id="stopMindARBtn" onclick="stopMindARScanner()" style="display:none">停止掃描</button></div></div>
  <div class="scan-progress-panel"><div class="progress-title"><b>本局掃描進度</b><strong>${(p.scannedCards||[]).length}/5</strong></div><div class="progress"><i style="width:${Math.min(100,(p.scannedCards||[]).length/5*100)}%"></i></div><div class="scan-stats"><span>已登記 ${(p.scannedCards||[]).length}/5</span><span>符合主要魚 ${(p.validatedCards||[]).length}/5</span></div></div>
  <button class="btn btn-outline" style="width:100%" onclick="stopMindARScanner?.();setScreen('game')">返回遊戲</button>
- <div class="muted-note">辨識到卡片後，畫面會分成三種結果：符合主要魚、不符合主要魚、尚待建立對照。共用食物與棲地情報目前尚無正式適用魚種清單，系統不會自行猜測。</div>`;
+ <div class="muted-note">辨識到卡片後，畫面會分成三種結果：符合主要魚、不符合主要魚、尚待建立對照。食物、棲息地與外觀情報會依卡牌資料庫中的適用魚種清單進行比對。</div>`;
 }
 function canonicalFishName(value){
  if(value==null)return '';
@@ -134,16 +135,34 @@ function canonicalFishName(value){
  const aliases={goby:'明潭吻鰕虎', '明潭吻鰕虎':'明潭吻鰕虎', flower:'苦花','苦花':'苦花',minnow:'溪哥','溪哥':'溪哥','粗首鱲':'溪哥'};
  return aliases[raw]||'';
 }
+// 統一玩家主要魚資料來源：掃描頁與「我的魚」頁都使用同一位玩家、同一個欄位。
+function getActivePlayer(){
+ if(!Array.isArray(state.players)||!state.players.length)return null;
+ const index=Number.isInteger(state.me)?state.me:0;
+ return state.players[index]||null;
+}
+function getPlayerMainFish(player){
+ if(!player)return null;
+ const candidates=[player.main,player.mainFish,player.primaryFish,player.mainFishId,player.mainFishName,player.fish,player.fishId,player.selectedFish];
+ for(const candidate of candidates){
+  const name=canonicalFishName(candidate);
+  if(name){
+   const fish=FISH.find(item=>item.name===name);
+   if(fish){player.main=fish.id;return fish;}
+  }
+ }
+ return null;
+}
 window.onMindARCardFound=async function(scannedCard){
- const p=state.players[state.me];if(!p)return;
+ const p=getActivePlayer();if(!p)return;
  p.scannedCards=p.scannedCards||[];p.validatedCards=p.validatedCards||[];
  const box=document.getElementById('scanMatchFeedback');if(!box)return;
  const card=(CARD_CATALOG||[]).find(c=>c.cardId===scannedCard.cardId)||scannedCard;
  const existing=p.scannedCards.find(x=>x.cardId===card.cardId);
  if(existing){box.hidden=false;box.className='scan-match-feedback pending';box.innerHTML=`<b>這張卡已經掃描過囉</b><p>${esc(card.cardId)} 不會重複計算，請掃描另一張情報卡。</p>`;return;}
  if(p.scannedCards.length>=5){box.hidden=false;box.className='scan-match-feedback pending';box.innerHTML='<b>已完成 5 張掃描登記</b><p>目前已達本局掃描張數上限。</p>';return;}
- const mainCandidates=[p.main,p.mainFish,p.primaryFish,p.mainFishId,p.mainFishName,p.fish,p.fishId,p.selectedFish];
- let main='';for(const candidate of mainCandidates){main=canonicalFishName(candidate);if(main)break;}
+ const mainFish=getPlayerMainFish(p);
+ const main=mainFish?mainFish.name:'';
  const rawCompatible=Array.isArray(card.compatibleFish)?card.compatibleFish:(card.compatibleFish?[card.compatibleFish]:(card.fishSpecies?[card.fishSpecies]:[]));
  const compatibleFish=[...new Set(rawCompatible.map(canonicalFishName).filter(Boolean))];
  let matchStatus='pending',resultText='已成功辨識卡片，但此卡尚未建立適用魚種對照。';

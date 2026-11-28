@@ -140,13 +140,31 @@
       online.players = rows;
       online.isHost = room.hostUid === online.uid;
       state.room = online.roomCode;
-      state.players = rows.map(p => ({
-        uid: p.uid, name: p.name, host: p.uid === room.hostUid,
-        cards: [], main: null, hidden: null, hint: "",
-        guessesA: 0, guessedHidden: false, routeB: [],
-        bTarget: null, bMainCorrect: false, bHiddenCorrect: false,
-        swaps: 0, replaced: false
-      }));
+      // Preserve this browser's active game state when Firebase emits later room updates.
+      // The old implementation rebuilt every player with main:null on every snapshot,
+      // which erased the fish target assigned after the reading phase.
+      const previousByUid = new Map((state.players || []).filter(p => p && p.uid).map(p => [p.uid, p]));
+      state.players = rows.map(p => {
+        const previous = previousByUid.get(p.uid) || {};
+        return {
+          ...previous,
+          uid: p.uid,
+          name: p.name,
+          host: p.uid === room.hostUid,
+          cards: Array.isArray(previous.cards) ? previous.cards : [],
+          main: previous.main ?? null,
+          hidden: previous.hidden ?? null,
+          hint: previous.hint ?? "",
+          guessesA: previous.guessesA ?? 0,
+          guessedHidden: previous.guessedHidden ?? false,
+          routeB: Array.isArray(previous.routeB) ? previous.routeB : [],
+          bTarget: previous.bTarget ?? null,
+          bMainCorrect: previous.bMainCorrect ?? false,
+          bHiddenCorrect: previous.bHiddenCorrect ?? false,
+          swaps: previous.swaps ?? 0,
+          replaced: previous.replaced ?? false
+        };
+      });
       state.me = Math.max(0, rows.findIndex(p => p.uid === online.uid));
       if (state.screen === "lobby") renderOnlineLobby(room);
       if (room.status === "playing" && room.publicGame?.phase === "reading" && state.screen === "lobby") {
